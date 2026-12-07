@@ -166,6 +166,9 @@ collections:
         fields:
           - { label: Short title, name: title, widget: string, required: false, hint: 'Needed to feature the paper. A few words shown in the spotlight list, e.g. "Relevance is not enough"; the full title appears on hover.' }
           - { label: Short summary, name: summary, widget: text, required: false, hint: Needed to feature the paper. One or two sentences for the home page. }
+          - { label: Sidebar venue, name: shortVenue, widget: string, required: false, hint: 'Optional. Short venue shown after the year in the spotlight list, e.g. "BELIV". Leave empty to use the first short venue tag.' }
+          - { label: Venue label, name: venue, widget: string, required: false, hint: 'Optional. Label above the title in the spotlight, e.g. "BELIV Workshop 2026". Leave empty to use the Venue.' }
+          - { label: Figure caption, name: caption, widget: text, required: false, hint: "Optional. Caption under the figure in the spotlight. Leave empty to use the first figure's own caption." }
       - label: Links
         name: links
         widget: object

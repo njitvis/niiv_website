@@ -40,18 +40,22 @@ const featuredPapers: SpotlightItem[] = PUBLICATIONS.filter(
   (paper) => paper.spotlight && paper.figures?.length,
 )
   .slice(0, MAX_ITEMS)
-  .map((paper) => ({
-    id: `publication-${paper.id}`,
-    shortTitle: getShortTitle(paper),
-    meta: [paper.year, paper.tags?.[0]].filter(Boolean).join(" · "),
-    title: paper.title,
-    eyebrow: paper.venue,
-    summary: paper.spotlight!.summary,
-    figure: paper.figures![0],
-    href: paperHref(paper.id),
-    links: getPaperLinks(paper),
-    project: projectForPaper(paper.id),
-  }));
+  .map((paper) => {
+    const spotlight = paper.spotlight!;
+    const figure = paper.figures![0];
+    return {
+      id: `publication-${paper.id}`,
+      shortTitle: getShortTitle(paper),
+      meta: [paper.year, spotlight.shortVenue?.trim() || paper.tags?.[0]].filter(Boolean).join(" · "),
+      title: paper.title,
+      eyebrow: spotlight.venue?.trim() || paper.venue,
+      summary: spotlight.summary,
+      figure: spotlight.caption?.trim() ? { ...figure, caption: spotlight.caption.trim() } : figure,
+      href: paperHref(paper.id),
+      links: getPaperLinks(paper),
+      project: projectForPaper(paper.id),
+    };
+  });
 
 const projectFallback: SpotlightItem[] = projectsData
   .slice(0, featuredPapers.length > 0 ? 0 : FALLBACK_PROJECTS)

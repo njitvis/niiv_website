@@ -160,7 +160,8 @@
     text-wrap: balance;
   }
 
-  .spotlight-media { height: clamp(9rem, 26cqi, 17rem); }
+  /* The figure keeps its own shape, filling the card up to this height. */
+  .spotlight-media img { max-height: min(32rem, 62svh); }
 
   .home-approach {
     border-top: 1px solid hsl(var(--border));
@@ -395,7 +396,7 @@
   .home-hero .home-spotlight { padding-top: var(--home-gap); }
   .home-hero .spotlight-heading { margin-bottom: 0.5rem; }
   .spotlight-tab { padding-block: 0.5rem; }
-  .spotlight-media { height: clamp(7rem, 18svh, 12rem); }
+  .spotlight-media img { max-height: clamp(12rem, 45svh, 26rem); }
   .spotlight-panel figure { margin-top: var(--home-gap); }
   .spotlight-summary {
     margin-top: var(--home-gap);
