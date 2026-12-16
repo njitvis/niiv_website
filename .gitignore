@@ -13,3 +13,6 @@
 
 # Local report from `npm run inventory` (niiv/scripts/content-inventory.mjs)
 niiv/CONTENT_INVENTORY.md
+
+# Visual Studio workspace files
+.vs/

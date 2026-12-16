@@ -9,9 +9,28 @@
   ],
   "type": "conf",
   "abstract": "Charts and images appear together throughout scientific publications, yet most computational work does not characterize their coherence. We argue that a chart, its accompanying image, and the caption that links them form a multimodal unit, and that the inferential work required to read it varies systematically. To capture this variation, we develop a typology of reasoning gaps, R1 through R5, that characterizes how chart, image, and text jointly convey a scientific claim, and the interpretive work this demands of the reader. Some pairs restate the same data, while in other pairs, charts are used to quantify a structure the image localizes, project image content onto an external variable, audit an image-based claim, or jointly construct a frame that neither panel can establish alone. The typology is anchored in the grounding theory of communication and was derived bottom-up, with a neuroscience expert, from a corpus of 79 traumatic brain injury papers and 32 chart-image pairs. Crucially, the levels provide a systematic mechanism for identifying where grounding succeeds or breaks down, rather than leaving it to subjective inference. We show this in a study in which a domain expert and three non-experts judge vision-language model (VLM) descriptions of 25 pairs: the level predicts where their judgments align and where they diverge, isolating the points at which contextual knowledge, not the figure, carries coherence. This typology thus offers figure designers a systematic way to balance text against chart-image pairs, bridging the expert-to-non-expert divide in reading a scientific takeaway.",
+  "spotlight": {
+    "title": "Multimodal Reasoning Typology",
+    "summary": "Scientific publications often combine quantitative charts, qualitative images and text to communicate a message. When the relational link between chart and image is left implicit, readers must rely on domain knowledge or surrounding text to infer it. Working with a neuroscience expert, we analyzed 79 traumatic brain injury papers and 32 chart-image pairs to build a five-level typology of multimodal reasoning gaps (R1-R5). It categorizes the interpretive work a reader must do to connect chart and image, which grows from visually grounded links in Translation (R1) and Quantification (R2) to increasingly tacit, context-dependent relationships in Projection (R3), Evaluation (R4), and Framing (R5). We then analyzed Vision-Language Model (VLM) descriptions of 25 chart-image pairs with a four-level semantic model and collected judgments of them from a domain expert and non-experts. The VLMs produced fluent, high-level descriptions but often failed to state the relational link between chart and image, and the expert and non-experts differed sharply in whether they judged the descriptions grounded. The descriptions' inferential language gave non-experts an illusion of explanation without making the link explicit. These findings show that semantic fluency alone is not enough for faithful multimodal science communication, and that figures and their text should make the link between chart and image explicit.",
+    "shortVenue": "IEEE VIS",
+    "venue": "Short Papers: Me, Myself, and AI"
+  },
+  "figures": [
+    {
+      "image": "/publications/2026/MultimodalTypology/typology-r1-r5.jpg",
+      "alt": "Five panels, R1 Translation, R2 Quantification, R3 Projection, R4 Evaluation and R5 Framing, each with a chart-image-text triangle icon and an example chart-image pair from traumatic brain injury papers.",
+      "caption": "The R1-R5 typology illustrated with chart-image pairs from the TBI corpus. Each panel shows a level’s triangle icon (solid vs dashed lines indicate the degree of interaction) and one corpus example. Interpretive effort grows from (a) to (e) as the link between chart and image moves outside the figure, and so does the contextual knowledge a reader must bring to ground it. At (a) R1 Translation and (b) R2 Quantification, the panels share an object or measurement; expert and non-expert readers should ground the link similarly. At (c) R3 Projection and (d) R4 Evaluation, the reader imports an external variable or validation criterion, opening room for divergent grounding. At (e) R5 Framing, only readers who can interpret the contextual frame can ground the link between the chart and the image."
+    }
+  ],
   "links": {
     "arxiv": "https://arxiv.org/abs/2607.05222"
   },
   "bibtex": "@article{nakarmi2026multimodal,\n  title={A Multimodal Reasoning Typology for Grounding Chart-Image Coherence in Science Communication},\n  author={Nakarmi, Avina and Sen, Sohom and Song, Xun and Samaddar, Sreyashi and Dasgupta, Aritra},\n  journal={arXiv preprint arXiv:2607.05222},\n  year={2026}\n}",
-  "order": 2
+  "order": 2,
+  "extraLinks": [
+    {
+      "label": "Talk video",
+      "href": "https://youtu.be/CRSSEcECC7U?t=20360"
+    }
+  ]
 }

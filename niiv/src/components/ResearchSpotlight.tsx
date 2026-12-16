@@ -1,14 +1,20 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Maximize2, X } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { SPOTLIGHT } from "../data/spotlight";
+import { FigureCaption } from "./FigureGallery";
 import LinkButton from "./LinkButton";
 
 const ResearchSpotlight = () => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const viewer = useRef<HTMLDialogElement>(null);
 
   if (SPOTLIGHT.length === 0) return null;
+
+  const selected = SPOTLIGHT[selectedIndex];
+  const openViewer = () => viewer.current?.showModal();
+  const closeViewer = () => viewer.current?.close();
 
   // Arrow keys move between items (up/down in the side index, left/right as tabs).
   const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -98,28 +104,34 @@ const ResearchSpotlight = () => {
                 </h3>
 
                 <figure className="mt-4">
-                  <div className="spotlight-media relative overflow-hidden rounded-xl border border-gray-100 bg-white">
-                    <img src={item.figure.image} alt={item.figure.alt} className="absolute inset-0 h-full w-full object-contain p-2" />
-                  </div>
-                  {(item.figure.credit || item.figure.caption) && (
-                    <figcaption className="mt-2 text-xs text-gray-600">
-                      {item.figure.caption}
-                      {item.figure.caption && item.figure.credit && " · "}
-                      {item.figure.credit &&
-                        (item.figure.source ? (
-                          <a
-                            href={item.figure.source}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline underline-offset-4 hover:text-[#B00000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
-                          >
-                            {item.figure.credit}
-                          </a>
-                        ) : (
-                          item.figure.credit
-                        ))}
-                    </figcaption>
-                  )}
+                  {/* Clicking the figure opens it full-screen, so detailed figures can be read. */}
+                  <button
+                    type="button"
+                    onClick={openViewer}
+                    className="spotlight-media group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-gray-100 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#CC0000]"
+                    aria-label={`View larger: ${item.figure.alt}`}
+                  >
+                    <img src={item.figure.image} alt="" className="mx-auto block h-auto w-full object-contain p-2" />
+                    <span
+                      className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-gray-700 opacity-0 shadow ring-1 ring-gray-200 transition group-hover:opacity-100 group-focus-visible:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <Maximize2 className="h-4 w-4" />
+                    </span>
+                  </button>
+                  <figcaption className="mt-2 flex items-start justify-between gap-x-4 text-xs text-gray-600">
+                    <span className="min-w-0 flex-1">
+                      <FigureCaption figure={item.figure} />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={openViewer}
+                      className="inline-flex shrink-0 items-center gap-1 font-medium text-gray-700 hover:text-[#B00000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CC0000] focus-visible:ring-offset-2"
+                    >
+                      <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                      View larger
+                    </button>
+                  </figcaption>
                 </figure>
 
                 <p className="spotlight-summary home-copy mt-4 text-gray-800">{item.summary}</p>
@@ -149,6 +161,38 @@ const ResearchSpotlight = () => {
           </div>
         ))}
       </div>
+
+      {/* Full-screen view of the selected figure; Esc, the close button or a click outside closes it. */}
+      <dialog
+        ref={viewer}
+        aria-label={`Figure: ${selected.figure.alt}`}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeViewer();
+        }}
+        className="m-0 h-full max-h-none w-full max-w-none bg-transparent p-4 backdrop:bg-black/85 sm:p-8"
+      >
+        <div className="pointer-events-none flex h-full flex-col items-center justify-center gap-4">
+          <div className="pointer-events-auto relative max-w-full">
+            <img
+              src={selected.figure.image}
+              alt={selected.figure.alt}
+              className="max-h-[78vh] max-w-full rounded-lg bg-white object-contain p-3 shadow-2xl sm:p-6"
+            />
+            <button
+              type="button"
+              onClick={closeViewer}
+              autoFocus
+              aria-label="Close"
+              className="absolute -right-3 -top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-900 shadow-lg ring-1 ring-gray-200 transition hover:text-[#B00000] hover:ring-[#CC0000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CC0000]"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+          <p className="pointer-events-auto max-w-3xl text-center text-sm text-gray-200">
+            <FigureCaption figure={selected.figure} light />
+          </p>
+        </div>
+      </dialog>
     </section>
   );
 };

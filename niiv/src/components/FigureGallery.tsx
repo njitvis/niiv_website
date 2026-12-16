@@ -3,7 +3,7 @@ import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { PaperFigure } from "../data/publications";
 import { INTERACTIVE_FIGURES } from "./figures";
 
-const FigureCaption = ({ figure, light = false }: { figure: PaperFigure; light?: boolean }) => {
+export const FigureCaption = ({ figure, light = false }: { figure: PaperFigure; light?: boolean }) => {
   if (!figure.caption && !figure.credit) return null;
   return (
     <>

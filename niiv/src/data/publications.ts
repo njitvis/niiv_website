@@ -34,6 +34,12 @@ export type Pub = {
     /** Short title for the spotlight index, e.g. "Relevance is not enough". */
     title: string;
     summary: string;
+    /** Short venue under the short title in the index, e.g. "BELIV"; defaults to the first tag. */
+    shortVenue?: string;
+    /** Label above the title, e.g. "BELIV Workshop 2026"; defaults to the venue. */
+    venue?: string;
+    /** Caption under the figure in the spotlight; defaults to the figure's own caption. */
+    caption?: string;
   };
   links?: {
     pdf?: string;

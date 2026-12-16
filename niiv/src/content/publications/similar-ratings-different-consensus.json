@@ -10,6 +10,19 @@
   "type": "conf",
   "award": "Best Paper Award",
   "abstract": "Survey results are routinely summarized with scalar measures of agreement to compare questionnaire items, yet those summaries are hard to interpret on bounded rating scales. Most uncertainty visualizations communicate uncertainty by representing multiple possible values, estimates, or outcomes.\n\nWe consider a complementary source: the responses and the computed agreement score are fixed, but the meaning of that score depends on where it sits on the scale. Because responses have less room to spread near the endpoints of a five-point Likert item, agreement there is mechanically constrained, so the same score can arise from very different distributions and can imply different consensus at different rating levels. We call this ambiguity agreement uncertainty; collecting more responses does not resolve it, since the score must instead be read against the feasible agreement space at its rating level.\n\nWe introduce residual consensus, a calibration that expresses agreement relative to what the scale allows, informative only where that space has enough resolution and therefore read alongside the response distribution itself. Drawing on ideas from possibility-framing and meta-uncertainty in uncertainty visualization, we contribute a coordinated view that shows calibrated agreement, its positional informativeness, and the distribution together, demonstrated on real-world survey datasets to support more meaningful comparisons across bounded scales.",
+  "spotlight": {
+    "title": "Similar Ratings, Different Consensus",
+    "summary": "Survey results are often summarized with a single agreement score, but on bounded rating scales the same score can come from very different response distributions. We call this ambiguity agreement uncertainty and introduce residual consensus, a calibration that expresses agreement relative to what the scale allows, shown in a coordinated view alongside the response distribution. We demonstrate it on real-world course-evaluation survey data.",
+    "shortVenue": "UncertaintyVis",
+    "venue": "Uncertainty Visualization Workshop 2026"
+  },
+  "figures": [
+    {
+      "image": "/publications/2026/UncertaintyVis/agreement-patterns.png",
+      "alt": "Four dot plots of 1-5 ratings: genuine consensus, a hidden dissenting subgroup, split opinion, and no clear consensus. Their mean ratings all sit near 4.2, but on a residual consensus scale the four separate clearly.",
+      "caption": "Four courses all observed similar ratings, yet their students agreed in very different ways: real consensus, a hidden unhappy minority, a split, and opinions spread all over. An average puts them side by side, but a score that measures agreement against what the rating scale allows separates them clearly."
+    }
+  ],
   "links": {
     "website": "https://ieeevis.org/year/2026/program/content/97ae9dc5-b01d-4eac-aeae-8edab7180a4d/"
   },
